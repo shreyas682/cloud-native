@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Frontend App</title>
+</head>
+<body>
+  <h2>Frontend App</h2>
+  <button onclick="load()">Load Users</button>
+  <pre id="out"></pre>
+
+  <script>
+    function load() {
+      fetch("http://backend-service:3000/users")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("out").innerText =
+            JSON.stringify(data, null, 2);
+        });
+    }
+  </script>
+</body>
+</html>
